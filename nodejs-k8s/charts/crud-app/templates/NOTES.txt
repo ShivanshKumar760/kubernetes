@@ -1,0 +1,11 @@
+{{ include "crud.name" . }} is installed in namespace {{ .Release.Namespace }}.
+
+{{- if ne .Values.exposure.type "none" }}
+Exposed as: {{ .Values.exposure.type }} -> {{ if .Values.tls.enabled }}https{{ else }}http{{ end }}://{{ .Values.host }}
+{{- if .Values.tls.enabled }}
+Certificate status:   kubectl -n {{ .Release.Namespace }} get certificate -w
+{{- end }}
+{{- else }}
+Not exposed. Try it with:  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "crud.name" . }} 8080:80
+{{- end }}
+Run the built-in check:   helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

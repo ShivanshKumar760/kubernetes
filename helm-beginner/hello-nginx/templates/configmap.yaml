@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: {{ include "hello-nginx.fullname" .}}
+    labels:
+        {{- include "hello-nginx.labels" . | nindent 8}}
+data:
+    index.html: |
+        <!doctype html>
+        <html>
+            <head><title>{{ .Values.message }}</title></head>
+            <body>
+                <h1>{{ .Values.message }}</h1>
+                <p>Release: {{ .Release.Name }}, chart: {{ .Chart.Name }}-{{ .Chart.Version }}</p>
+            </body>
+        </html>

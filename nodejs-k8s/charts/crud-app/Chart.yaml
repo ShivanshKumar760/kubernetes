@@ -1,0 +1,6 @@
+apiVersion: v2
+name: crud-app
+description: Node.js CRUD API (Express + JWT + Mongoose) with MongoDB,exposed by an Ingress or a Gateway API route
+type: application
+version: 0.1.0
+appVersion: "1.0"

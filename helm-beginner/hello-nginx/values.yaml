@@ -1,0 +1,20 @@
+replicaCount: 1
+
+image:
+  repository: nginx 
+  tag: ""
+  pullPolicy: IfNotPresent
+
+message: "Hello from Helm!"
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi

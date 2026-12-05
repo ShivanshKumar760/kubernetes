@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: {{ .Release.Name  }}-demo
+data:
+    greeting: {{ .Values.greetings | quote}}
+    shout: {{ .Values.greetings | upper | quote}}
+    owner: {{ .Values.owner | default "nobody" | quote }}
+    chartInfo: {{ printf "%s-%s" .Chart.Name .Chart.Version | quote}}
+    {{- if .Values.debug }}
+    debug: "on"
+    {{- else }}
+    debug: "off"
+    {{- end }}
+    fruits: |
+        {{- range .Values.fruits}}
+        - {{ . }}
+        {{- end }}
+    {{- with .Values.labels}}
+    labels: |
+        {{- toYaml . | nindent 8 }}
+    {{- end }}

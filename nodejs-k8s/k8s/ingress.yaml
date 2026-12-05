@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress 
+metadata: 
+  name: crud-app
+  namespace: crud 
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod 
+spec:
+  ingressClassName: traefik 
+  tls:
+    - hosts: [crud.multicluster.uk]
+      secretName: crud-tls 
+  rules:
+    - host: crud.multicluster.uk
+      http:
+        paths:
+          - path: / 
+            pathType: Prefix 
+            backend:
+              service: 
+                name: crud-app
+                port:
+                  number: 80

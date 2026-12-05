@@ -1,0 +1,8 @@
+# Files that must never end up in the build context (and so never in an image)
+**/node_modules
+.git
+charts
+values
+dist
+*.md
+.env

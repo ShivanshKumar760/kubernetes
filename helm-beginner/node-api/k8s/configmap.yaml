@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap 
+metadata:
+  namespace: crud-inmem
+  name: crud-api
+data:
+  APP_NAME: "crud-api"
+  PORT: "3000"

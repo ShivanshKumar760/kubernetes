@@ -1,0 +1,52 @@
+{{- if .Values.mongo.enabled }}
+{{- /* Fixed name "mongo" on purpose: the MONGO_URI in our Secret points at mongo-0.mongo.<namespace>.svc */ -}}
+apiVersion: v1
+kind: Service
+metadata:
+    name: mongo
+    labels:
+        {{- include "crud.labels" . | nindent 8}}
+spec:
+    clusterIP: None
+    selector:
+        app: {{include "crud.name" .}}-mongo
+    ports:
+        - port: 27017
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+    name: mongo
+    labels:
+        {{- include "crud.labels" .| nindent 8}}
+spec:
+    serviceName: mongo
+    replicas: 1
+    selector:
+        matchLabels:
+            app: {{ include "crud.name" .}}-mongo
+    template:
+        metadata:
+            labels:
+                app: {{ include "crud.name" . }}-mongo
+        spec:
+            containers:
+                - name: mongo
+                  image: {{ .Values.mongo.image }}
+                  ports:
+                    - containerPort: 27017
+                  volumeMounts:
+                    - name: data
+                      mountPath: /data/db
+                  resources:
+                    {{- toYaml .Values.mongo.resources | nindent 20}}
+    volumeClaimTemplates:
+        - metadata:
+            name: data
+          spec:
+            accessModes: ["ReadWriteOnce"]
+            storageClassName: {{.Values.mongo.storageClassName}}
+            resources:
+                requests:
+                    storage: {{ .Values.mongo.storage}}
+{{- end }}

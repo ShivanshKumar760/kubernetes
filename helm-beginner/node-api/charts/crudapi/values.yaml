@@ -1,0 +1,30 @@
+replicaCount: 1
+image:
+  repository: crud-inmem-api
+  tag: ""
+  pullPolicy: IfNotPresent
+appName: crud-api
+containerPort: 3000
+
+apiKeySecret:
+  name: crud-api-secret
+  key: API_KEY
+
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30183
+
+ingress:
+  enabled: false
+  className: ""
+  host: ""
+
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi

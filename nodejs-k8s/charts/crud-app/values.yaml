@@ -1,0 +1,38 @@
+image:
+  repository: shivansh760/crud-app
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+replicaCount: 2
+containerPort: 3000
+existingSecret: app-secret
+resources:
+  requests: {cpu: 100m , memory: 128Mi}
+  limits: {cpu: 250m , memory: 256Mi}
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 60
+
+mongo:
+  enabled: true
+  image: mongo:7
+  storage: 2Gi
+  storageClassName: local-path
+  resources:
+    requests: {cpu: 100m , memory: 256Mi}
+
+exposure:
+  type: ingress 
+host: crud.multicluster.uk
+tls:
+  enabled: true 
+  clusterIssuer: letsencrypt-staging 
+  secretName: crud-tls
+ingress:
+  className: traefik
+gateway:
+  name: web 
+  httpPort: 8000
+  httpsPort: 8443
+  redirectHttpToHttps: false

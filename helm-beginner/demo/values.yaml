@@ -1,0 +1,9 @@
+greetings: hello
+owner: ""
+debug: false 
+fruits:
+  - apple
+  - banana
+labels:
+  team: platform 
+  tier: demo

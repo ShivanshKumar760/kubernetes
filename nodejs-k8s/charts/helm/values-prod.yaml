@@ -1,0 +1,11 @@
+# Only NON-secret settings live in a values file, so it is safe to keep in Git.
+image:
+  repository: shivansh760/crud-app
+  tag: "1.0"
+host: crud.multicluster.uk
+exposure:
+  type: ingress                  # the main way in; "gateway" is the option in section 10.7
+tls:
+  enabled: true
+  clusterIssuer: letsencrypt-prod   # a ClusterIssuer from step 3; switch to letsencrypt-prod in step 7
+  secretName: crud-tls                 # cert-manager creates this Secret and renews it

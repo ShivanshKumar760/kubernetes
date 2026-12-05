@@ -1,0 +1,9 @@
+{{ .Chart.Name }} {{ .Chart.AppVersion }} is installed as release "{{ .Release.Name }}" (revision {{ .Release.Revision }}).
+
+Try it:
+
+  kubectl -n {{ .Release.Namespace }} port-forward service/{{ include "crudapi.fullname" . }} 8080:{{ .Values.service.port }}
+  curl -s http://localhost:8080/healthz
+  curl -s -X POST http://localhost:8080/tasks -H 'Content-Type: application/json' -d '{"title":"learn helm"}'
+
+Run the built-in test:  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

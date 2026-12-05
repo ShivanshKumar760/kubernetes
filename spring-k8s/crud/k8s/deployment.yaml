@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crud-app
+  namespace: crud 
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crud-app
+  template:
+    metadata:
+      labels:
+        app: crud-app
+    spec:
+      containers:
+        - name: api 
+          image: shivansh769/crud-app 
+          ports: 
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: app-secret
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {cpu: 1000m , memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness , port: 8080}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /actuator/health/liveness , port: 8080}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness , port: 8080}
+            periodSeconds: 10
+---
+apiVersion: v1 
+kind: Service 
+metadata: 
+  name: crud-app
+  namespace: crud 
+spec:
+  selector:
+    app: crud-app 
+  ports: 
+    - port: 80
+      targetPort: 8080

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: crud
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/crudapp}
+    username: ${SPRING_DATASOURCE_USERNAME:crud}
+    password: ${SPRING_DATASOURCE_PASSWORD:crud}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update          # creates/updates tables for learning. For real systems use Flyway/Liquibase + "validate" (§12)
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}       # no default on purpose: the app refuses to start without it
+    expiry-minutes: 60
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true           # /actuator/health/liveness and /actuator/health/readiness
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+server:
+  shutdown: graceful            # finish in-flight requests when K8s stops the pod

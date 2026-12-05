@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "crudapi.fullname" . }}-test
+  labels:
+    {{- include "crudapi.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test            # only runs on `helm test`, never on install
+spec:
+  restartPolicy: Never
+  containers:
+    - name: curl
+      image: curlimages/curl
+      command: ["curl", "-fsS", "http://{{ include "crudapi.fullname" . }}:{{ .Values.service.port }}/healthz"]
